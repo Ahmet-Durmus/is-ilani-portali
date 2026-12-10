@@ -1,18 +1,30 @@
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
 require('dotenv').config();
 
 const db = require('./db');
+const authRoutes = require('./routes/auth');
 
 const app = express();
 
-// Güvenlik ve temel ara yazılımlar (middleware)
+// Güvenlik ve temel ara yazılımlar
 app.use(helmet());
 app.use(cors());
 app.use(express.json());
 
-// Sunucu ve veritabanı bağlantısını test etme uç noktası
+// Giriş/kayıt denemelerini sınırlayan güvenlik kuralı (15 dk içinde en fazla 30 istek)
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  message: { hata: 'Çok fazla deneme yaptınız. Lütfen 15 dakika sonra tekrar deneyin.' }
+});
+
+// API Rotaları
+app.use('/api/auth', authLimiter, authRoutes);
+
+// Sunucu ve veritabanı sağlık testi
 app.get('/api/saglik', async (req, res) => {
   try {
     const [rows] = await db.query('SELECT 1 + 1 AS sonuc');
@@ -31,6 +43,10 @@ app.get('/api/saglik', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Sunucu http://localhost:${PORT} adresinde calisiyor...`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Sunucu http://localhost:${PORT} adresinde calisiyor...`);
+  });
+}
+
+module.exports = app;
