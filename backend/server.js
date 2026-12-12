@@ -7,6 +7,7 @@ require('dotenv').config();
 const db = require('./db');
 const authRoutes = require('./routes/auth');
 const ilanRoutes = require('./routes/ilanlar');
+const basvuruRoutes = require('./routes/basvurular');
 
 const app = express();
 
@@ -25,6 +26,7 @@ const authLimiter = rateLimit({
 // API Rotaları
 app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/ilanlar', ilanRoutes);
+app.use('/api/basvurular', basvuruRoutes);
 
 // Sunucu ve veritabanı sağlık testi
 app.get('/api/saglik', async (req, res) => {
