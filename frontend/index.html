@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İş İlanı Portalı</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-icerik">
+      <a href="index.html" class="logo">Kariyer<span>Portalı</span></a>
+      <nav id="nav-menu" class="nav-linkler">
+        <a href="index.html" class="aktif">İlanlar</a>
+        <a href="giris.html" id="giris-link">Giriş Yap</a>
+        <a href="kayit.html" id="kayit-link" class="btn btn-birincil">Kayıt Ol</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Hayalindeki İşi Hemen Bul</h1>
+      <p>Güncel iş ve staj ilanlarını şehir, çalışma tipi ve anahtar kelimeye göre filtrele.</p>
+
+      <form id="filtre-form" class="filtre-kutusu">
+        <input type="text" id="arama-input" placeholder="Pozisyon, şirket veya yetenek ara..." />
+        <input type="text" id="sehir-input" placeholder="Şehir (örn. İstanbul)" />
+        <select id="calisma-tipi-select">
+          <option value="">Tüm Çalışma Tipleri</option>
+          <option value="Tam Zamanlı">Tam Zamanlı</option>
+          <option value="Yarı Zamanlı">Yarı Zamanlı</option>
+          <option value="Uzaktan">Uzaktan</option>
+          <option value="Hibrit">Hibrit</option>
+          <option value="Staj">Staj</option>
+        </select>
+        <button type="submit" class="btn btn-birincil">Ara</button>
+        <button type="button" id="temizle-btn" class="btn btn-ikincil">Temizle</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="container ana-alan">
+    <div class="liste-ust">
+      <h2>Aktif İş İlanları</h2>
+      <span id="ilan-sayisi" class="rozet">Yükleniyor...</span>
+    </div>
+
+    <div id="mesaj-alani" class="mesaj gizli"></div>
+    <div id="ilan-listesi" class="ilan-grid"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 İş İlanı ve Başvuru Portalı</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

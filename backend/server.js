@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
+const path = require('path');
 require('dotenv').config();
 
 const db = require('./db');
@@ -16,7 +17,10 @@ app.use(helmet());
 app.use(cors());
 app.use(express.json());
 
-// Giriş/kayıt denemelerini sınırlayan güvenlik kuralı (15 dk içinde en fazla 30 istek)
+// Frontend dosyalarını doğrudan sunucudan yayınla
+app.use(express.static(path.join(__dirname, '../frontend')));
+
+// Giriş/kayıt denemelerini sınırlayan güvenlik kuralı
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 30,
