@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kayıt Ol - İş İlanı Portalı</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-icerik">
+      <a href="index.html" class="logo">Kariyer<span>Portalı</span></a>
+      <nav id="nav-menu" class="nav-linkler"></nav>
+    </div>
+  </header>
+
+  <main class="container ana-alan">
+    <div class="auth-kapsayici">
+      <h1>Kayıt Ol</h1>
+      <p class="auth-alt-yazi">Aday veya işveren olarak yeni hesap oluştur.</p>
+
+      <div class="rol-sekmeler">
+        <button type="button" class="rol-sekme aktif" data-rol="aday">Aday Kaydı</button>
+        <button type="button" class="rol-sekme" data-rol="isveren">İşveren Kaydı</button>
+      </div>
+
+      <div id="kayit-mesaj" class="mesaj gizli"></div>
+
+      <form id="kayit-form">
+        <!-- Aday Alanları -->
+        <div id="aday-alanlari">
+          <div class="form-grup">
+            <label for="aday-ad">Ad Soyad *</label>
+            <input type="text" id="aday-ad" placeholder="Adınız Soyadınız" required />
+          </div>
+
+          <div class="form-grup">
+            <label for="aday-telefon">Telefon</label>
+            <input type="text" id="aday-telefon" placeholder="05XX XXX XX XX" />
+          </div>
+
+          <div class="form-grup">
+            <label for="aday-ozgecmis">Özgeçmiş Özeti</label>
+            <textarea id="aday-ozgecmis" rows="3" placeholder="Eğitim, deneyim ve yeteneklerinizden kısaca bahsedin..."></textarea>
+          </div>
+        </div>
+
+        <!-- İşveren Alanları -->
+        <div id="isveren-alanlari" class="gizli">
+          <div class="form-grup">
+            <label for="isveren-sirket">Şirket Adı *</label>
+            <input type="text" id="isveren-sirket" placeholder="Örn: Tekno Yazılım A.Ş." />
+          </div>
+
+          <div class="form-grup">
+            <label for="isveren-sehir">Şehir</label>
+            <input type="text" id="isveren-sehir" placeholder="Örn: İstanbul" />
+          </div>
+
+          <div class="form-grup">
+            <label for="isveren-aciklama">Şirket Hakkında</label>
+            <textarea id="isveren-aciklama" rows="3" placeholder="Şirketinizin faaliyet alanı..."></textarea>
+          </div>
+        </div>
+
+        <!-- Ortak Alanlar -->
+        <div class="form-grup">
+          <label for="kayit-email">E-posta *</label>
+          <input type="email" id="kayit-email" placeholder="ornek@mail.com" required />
+        </div>
+
+        <div class="form-grup">
+          <label for="kayit-sifre">Şifre (En az 6 karakter) *</label>
+          <input type="password" id="kayit-sifre" minlength="6" placeholder="••••••" required />
+        </div>
+
+        <button type="submit" class="btn btn-birincil btn-tam">Hesap Oluştur</button>
+      </form>
+
+      <p class="auth-alt-link">
+        Zaten hesabın var mı? <a href="giris.html">Giriş Yap</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 İş İlanı ve Başvuru Portalı</p>
+    </div>
+  </footer>
+
+  <script src="ortak.js"></script>
+  <script src="kayit.js"></script>
+</body>
+</html>

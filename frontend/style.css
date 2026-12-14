@@ -256,3 +256,116 @@ body {
     grid-template-columns: 1fr;
   }
 }
+/* Oturum & Form Sayfaları */
+.kullanici-etiket {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1e3a8a;
+  background-color: #eff6ff;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.auth-kapsayici {
+  max-width: 480px;
+  margin: 44px auto;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.auth-kapsayici h1 {
+  font-size: 1.6rem;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.auth-alt-yazi {
+  color: #6b7280;
+  font-size: 0.92rem;
+  margin-bottom: 20px;
+}
+
+.rol-sekmeler {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background-color: #f3f4f6;
+  padding: 5px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.rol-sekme {
+  padding: 9px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-weight: 600;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.rol-sekme.aktif {
+  background-color: #ffffff;
+  color: #2563eb;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.form-grup {
+  margin-bottom: 14px;
+}
+
+.form-grup label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #374151;
+}
+
+.form-grup input,
+.form-grup textarea,
+.form-grup select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  outline: none;
+}
+
+.form-grup input:focus,
+.form-grup textarea:focus,
+.form-grup select:focus {
+  border-color: #2563eb;
+}
+
+.btn-tam {
+  width: 100%;
+  text-align: center;
+  padding: 11px;
+  margin-top: 6px;
+}
+
+.mesaj-basari {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.auth-alt-link {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+.auth-alt-link a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}

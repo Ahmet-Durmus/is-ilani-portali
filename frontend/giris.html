@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giriş Yap - İş İlanı Portalı</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-icerik">
+      <a href="index.html" class="logo">Kariyer<span>Portalı</span></a>
+      <nav id="nav-menu" class="nav-linkler"></nav>
+    </div>
+  </header>
+
+  <main class="container ana-alan">
+    <div class="auth-kapsayici">
+      <h1>Giriş Yap</h1>
+      <p class="auth-alt-yazi">Hesap türünü seçerek oturum aç.</p>
+
+      <div class="rol-sekmeler">
+        <button type="button" class="rol-sekme aktif" data-rol="aday">Aday Girişi</button>
+        <button type="button" class="rol-sekme" data-rol="isveren">İşveren Girişi</button>
+      </div>
+
+      <div id="giris-mesaj" class="mesaj gizli"></div>
+
+      <form id="giris-form">
+        <div class="form-grup">
+          <label for="giris-email">E-posta</label>
+          <input type="email" id="giris-email" placeholder="ornek@mail.com" required />
+        </div>
+
+        <div class="form-grup">
+          <label for="giris-sifre">Şifre</label>
+          <input type="password" id="giris-sifre" placeholder="Şifreniz" required />
+        </div>
+
+        <button type="submit" class="btn btn-birincil btn-tam">Giriş Yap</button>
+      </form>
+
+      <p class="auth-alt-link">
+        Hesabın yok mu? <a href="kayit.html">Hemen Kayıt Ol</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 İş İlanı ve Başvuru Portalı</p>
+    </div>
+  </footer>
+
+  <script src="ortak.js"></script>
+  <script src="giris.js"></script>
+</body>
+</html>
