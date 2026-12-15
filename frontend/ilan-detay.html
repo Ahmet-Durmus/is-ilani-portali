@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İlan Detayı - İş İlanı Portalı</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-icerik">
+      <a href="index.html" class="logo">Kariyer<span>Portalı</span></a>
+      <nav id="nav-menu" class="nav-linkler"></nav>
+    </div>
+  </header>
+
+  <main class="container ana-alan">
+    <a href="index.html" class="geri-link">&larr; Tüm İlanlara Dön</a>
+
+    <div id="detay-mesaj" class="mesaj gizli"></div>
+
+    <div id="detay-icerik" class="detay-izgara gizli">
+      <section class="panel-kart">
+        <div class="ilan-ust">
+          <div>
+            <h1 id="ilan-baslik"></h1>
+            <div id="ilan-sirket" class="sirket-adi"></div>
+          </div>
+          <span id="ilan-tip" class="rozet"></span>
+        </div>
+
+        <div id="ilan-etiketler" class="etiketler" style="margin-top: 14px;"></div>
+
+        <h2 style="margin-top: 22px; font-size: 1.15rem;">İş Tanımı</h2>
+        <p id="ilan-aciklama" class="detay-metin"></p>
+
+        <div class="sirket-kutu">
+          <h2 style="font-size: 1.1rem;">Şirket Hakkında</h2>
+          <p id="sirket-aciklama" class="detay-metin"></p>
+          <p id="sirket-iletisim" style="margin-top: 10px; font-size: 0.9rem; color: #4b5563;"></p>
+        </div>
+      </section>
+
+      <aside class="panel-kart">
+        <h2>Bu İlana Başvur</h2>
+        <div id="basvuru-sonuc" class="mesaj gizli"></div>
+        <div id="basvuru-alani"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 İş İlanı ve Başvuru Portalı</p>
+    </div>
+  </footer>
+
+  <script src="ortak.js"></script>
+  <script src="ilan-detay.js"></script>
+</body>
+</html>

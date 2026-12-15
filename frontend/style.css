@@ -369,3 +369,148 @@ body {
   font-weight: 600;
   text-decoration: none;
 }
+
+/* İlan Detay & Paneller */
+.geri-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.geri-link:hover {
+  text-decoration: underline;
+}
+
+.detay-izgara {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.panel-kart {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.panel-kart h1,
+.panel-kart h2 {
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.detay-metin {
+  white-space: pre-line;
+  color: #374151;
+  margin-top: 14px;
+}
+
+.sirket-kutu {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.basvuru-listesi {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.basvuru-kart {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.basvuru-bilgi {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.basvuru-bilgi h3 a {
+  color: #111827;
+  text-decoration: none;
+}
+
+.basvuru-bilgi h3 a:hover {
+  color: #2563eb;
+}
+
+.basvuru-sag {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.durum-rozet {
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.durum-beklemede {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.durum-inceleniyor {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+
+.durum-kabul {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.durum-red {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.btn-tehlike {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+.btn-tehlike:hover {
+  background-color: #dc2626;
+}
+
+.bilgi-kutusu {
+  background-color: #eff6ff;
+  color: #1e40af;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 820px) {
+  .detay-izgara {
+    grid-template-columns: 1fr;
+  }
+
+  .basvuru-kart {
+    flex-direction: column;
+  }
+
+  .basvuru-sag {
+    align-items: flex-start;
+  }
+}
