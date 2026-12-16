@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İşveren Paneli - İş İlanı Portalı</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-icerik">
+      <a href="index.html" class="logo">Kariyer<span>Portalı</span></a>
+      <nav id="nav-menu" class="nav-linkler"></nav>
+    </div>
+  </header>
+
+  <main class="container ana-alan">
+    <div class="liste-ust">
+      <h1>İşveren Paneli</h1>
+      <span id="ilan-sayisi" class="rozet">Yükleniyor...</span>
+    </div>
+
+    <div id="panel-mesaj" class="mesaj gizli"></div>
+
+    <div class="isveren-duzen">
+      <!-- Sol: Yeni İlan / Düzenleme Formu -->
+      <section class="panel-kart">
+        <h2 id="form-baslik">Yeni İlan Yayınla</h2>
+        <form id="ilan-form">
+          <input type="hidden" id="duzenlenen-ilan-id" />
+
+          <div class="form-grup">
+            <label for="ilan-baslik">İlan Başlığı *</label>
+            <input type="text" id="ilan-baslik" placeholder="Örn: Frontend Geliştirici" required />
+          </div>
+
+          <div class="form-iki-sutun">
+            <div class="form-grup">
+              <label for="ilan-sehir">Şehir *</label>
+              <input type="text" id="ilan-sehir" placeholder="Örn: İstanbul" required />
+            </div>
+
+            <div class="form-grup">
+              <label for="ilan-tip">Çalışma Tipi *</label>
+              <select id="ilan-tip">
+                <option value="Tam Zamanlı">Tam Zamanlı</option>
+                <option value="Yarı Zamanlı">Yarı Zamanlı</option>
+                <option value="Uzaktan">Uzaktan</option>
+                <option value="Hibrit">Hibrit</option>
+                <option value="Staj">Staj</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grup">
+            <label for="ilan-maas">Maaş Aralığı (Opsiyonel)</label>
+            <input type="text" id="ilan-maas" placeholder="Örn: 40.000 - 55.000 TL" />
+          </div>
+
+          <div class="form-grup">
+            <label for="ilan-aciklama">İş Tanımı ve Aranan Nitelikler *</label>
+            <textarea id="ilan-aciklama" rows="5" placeholder="Pozisyon detaylarını ve aranan nitelikleri yazın..." required></textarea>
+          </div>
+
+          <div id="aktif-grup" class="form-grup gizli">
+            <label class="checkbox-satir">
+              <input type="checkbox" id="ilan-aktif" checked />
+              İlan aktif (aday başvurularına açık)
+            </label>
+          </div>
+
+          <div class="form-aksiyonlar">
+            <button type="submit" id="form-gonder-btn" class="btn btn-birincil btn-tam">İlanı Yayınla</button>
+            <button type="button" id="duzenleme-iptal-btn" class="btn btn-ikincil gizli">İptal</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Sağ: İşverenin Kendi İlanları -->
+      <section>
+        <h2 style="margin-bottom: 14px;">Yayınladığınız İlanlar</h2>
+        <div id="isveren-ilan-listesi" class="basvuru-listesi"></div>
+      </section>
+    </div>
+
+    <!-- Alt: Seçili İlana Gelen Başvurular -->
+    <section id="basvurular-bolumu" class="panel-kart basvuru-panel gizli">
+      <div class="basvuru-panel-ust">
+        <div>
+          <h2 id="basvuru-ilan-baslik">Gelen Başvurular</h2>
+          <span id="gelen-basvuru-sayisi" class="rozet">0 başvuru</span>
+        </div>
+        <button type="button" id="basvuru-kapat-btn" class="btn btn-ikincil btn-kucuk">Kapat</button>
+      </div>
+
+      <div id="basvuru-mesaj" class="mesaj gizli"></div>
+      <div id="gelen-basvuru-listesi" class="basvuru-listesi"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 İş İlanı ve Başvuru Portalı</p>
+    </div>
+  </footer>
+
+  <script src="ortak.js"></script>
+  <script src="isveren-panel.js"></script>
+</body>
+</html>

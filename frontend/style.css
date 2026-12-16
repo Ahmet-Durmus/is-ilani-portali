@@ -514,3 +514,87 @@ body {
     align-items: flex-start;
   }
 }
+
+/* İşveren Paneli */
+.isveren-duzen {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.form-iki-sutun {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.form-aksiyonlar {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.checkbox-satir {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+}
+
+.checkbox-satir input {
+  width: auto;
+}
+
+.isveren-ilan-aksiyonlar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.btn-kucuk {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.durum-pasif {
+  background-color: #e5e7eb;
+  color: #4b5563;
+}
+
+.basvuru-panel {
+  margin-top: 28px;
+}
+
+.basvuru-panel-ust {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.durum-sec {
+  padding: 7px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.aday-detay {
+  font-size: 0.9rem;
+  color: #4b5563;
+}
+
+@media (max-width: 900px) {
+  .isveren-duzen,
+  .form-iki-sutun {
+    grid-template-columns: 1fr;
+  }
+}
