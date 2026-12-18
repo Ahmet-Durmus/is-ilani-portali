@@ -9,6 +9,7 @@ const db = require('./db');
 const authRoutes = require('./routes/auth');
 const ilanRoutes = require('./routes/ilanlar');
 const basvuruRoutes = require('./routes/basvurular');
+const { apiBulunamadi, genelHataYakalayici } = require('./middleware/errorHandler');
 
 const app = express();
 
@@ -49,6 +50,10 @@ app.get('/api/saglik', async (req, res) => {
     });
   }
 });
+
+// Tanımsız API adresleri ve genel hata yakalama (her zaman en sonda olmalı)
+app.use('/api', apiBulunamadi);
+app.use(genelHataYakalayici);
 
 const PORT = process.env.PORT || 3000;
 if (require.main === module) {
