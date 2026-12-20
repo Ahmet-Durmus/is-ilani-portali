@@ -54,6 +54,7 @@ function navbarGuncelle() {
   navMenu.innerHTML = `
     <a href="index.html" class="${mevcutSayfa === 'index.html' ? 'aktif' : ''}">İlanlar</a>
     ${panelLink}
+    <a href="profil.html" class="${mevcutSayfa === 'profil.html' ? 'aktif' : ''}">Profilim</a>
     <span class="kullanici-etiket">${guvenliMetin(gorunenAd)}</span>
     <button type="button" id="cikis-btn" class="btn btn-ikincil">Çıkış Yap</button>
   `;

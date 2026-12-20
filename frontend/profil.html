@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profilim - İş İlanı Portalı</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-icerik">
+      <a href="index.html" class="logo">Kariyer<span>Portalı</span></a>
+      <nav id="nav-menu" class="nav-linkler"></nav>
+    </div>
+  </header>
+
+  <main class="container ana-alan">
+    <div class="auth-kapsayici">
+      <div class="liste-ust" style="margin-bottom: 8px;">
+        <h1>Profil Bilgilerim</h1>
+        <span id="profil-rol-rozet" class="rozet">Yükleniyor...</span>
+      </div>
+      <p id="profil-tarih" class="auth-alt-yazi"></p>
+
+      <div id="profil-mesaj" class="mesaj gizli"></div>
+
+      <form id="profil-form" class="gizli">
+        <div class="form-grup">
+          <label for="profil-email">E-posta (Değiştirilemez)</label>
+          <input type="email" id="profil-email" disabled />
+        </div>
+
+        <!-- Aday Alanları -->
+        <div id="aday-profil-alanlari" class="gizli">
+          <div class="form-grup">
+            <label for="profil-ad">Ad Soyad *</label>
+            <input type="text" id="profil-ad" placeholder="Adınız Soyadınız" />
+          </div>
+
+          <div class="form-grup">
+            <label for="profil-telefon">Telefon</label>
+            <input type="text" id="profil-telefon" placeholder="05XX XXX XX XX" />
+          </div>
+
+          <div class="form-grup">
+            <label for="profil-ozgecmis">Özgeçmiş Özeti</label>
+            <textarea id="profil-ozgecmis" rows="4" placeholder="Eğitim, deneyim ve yetenekleriniz..."></textarea>
+          </div>
+        </div>
+
+        <!-- İşveren Alanları -->
+        <div id="isveren-profil-alanlari" class="gizli">
+          <div class="form-grup">
+            <label for="profil-sirket">Şirket Adı *</label>
+            <input type="text" id="profil-sirket" placeholder="Şirket adınız" />
+          </div>
+
+          <div class="form-grup">
+            <label for="profil-sehir">Şehir</label>
+            <input type="text" id="profil-sehir" placeholder="Örn: İstanbul" />
+          </div>
+
+          <div class="form-grup">
+            <label for="profil-aciklama">Şirket Hakkında</label>
+            <textarea id="profil-aciklama" rows="4" placeholder="Şirketinizin faaliyet alanı..."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-birincil btn-tam">Değişiklikleri Kaydet</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 İş İlanı ve Başvuru Portalı</p>
+    </div>
+  </footer>
+
+  <script src="ortak.js"></script>
+  <script src="profil.js"></script>
+</body>
+</html>
