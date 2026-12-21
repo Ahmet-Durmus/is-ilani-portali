@@ -16,40 +16,84 @@ function dogrulamaHatasiVarMi(req, res) {
   return false;
 }
 
-// 1. TÜM AKTİF İLANLARI LİSTELE VE FİLTRELE (GET /api/ilanlar)
-// Örnek: /api/ilanlar?sehir=Istanbul&calisma_tipi=Uzaktan&arama=Node
+// 1. TÜM AKTİF İLANLARI FİLTRELE, SIRALA VE SAYFALA (GET /api/ilanlar)
+// Örnek: /api/ilanlar?sehir=Istanbul&siralama=baslik_az&sayfa=1&limit=6
 router.get('/', async (req, res) => {
-  const { arama, sehir, calisma_tipi } = req.query;
+  const { arama, sehir, calisma_tipi, siralama, sayfa, limit } = req.query;
+
+  const sayfaNo = Math.max(parseInt(sayfa, 10) || 1, 1);
+  const sayfaLimit = Math.min(Math.max(parseInt(limit, 10) || 6, 1), 50);
+  const offset = (sayfaNo - 1) * sayfaLimit;
+
+  let siralamaSql = 'ORDER BY i.olusturma_tarihi DESC, i.id DESC';
+  switch (siralama) {
+    case 'eski':
+      siralamaSql = 'ORDER BY i.olusturma_tarihi ASC, i.id ASC';
+      break;
+    case 'baslik_az':
+      siralamaSql = 'ORDER BY i.baslik ASC';
+      break;
+    case 'baslik_za':
+      siralamaSql = 'ORDER BY i.baslik DESC';
+      break;
+    default:
+      siralamaSql = 'ORDER BY i.olusturma_tarihi DESC, i.id DESC';
+  }
 
   try {
-    let sql = `
-      SELECT i.*, isv.sirket_adi, isv.sehir AS sirket_sehri
-      FROM ilanlar i
-      JOIN isverenler isv ON i.isveren_id = isv.id
-      WHERE i.aktif_mi = TRUE
-    `;
-    const parametreler = [];
+    let whereSql = 'WHERE i.aktif_mi = TRUE';
+    const filtreParametreleri = [];
 
     if (arama) {
-      sql += ' AND (i.baslik LIKE ? OR i.aciklama LIKE ? OR isv.sirket_adi LIKE ?)';
+      whereSql += ' AND (i.baslik LIKE ? OR i.aciklama LIKE ? OR isv.sirket_adi LIKE ?)';
       const aranan = `%${arama}%`;
-      parametreler.push(aranan, aranan, aranan);
+      filtreParametreleri.push(aranan, aranan, aranan);
     }
 
     if (sehir) {
-      sql += ' AND i.sehir LIKE ?';
-      parametreler.push(`%${sehir}%`);
+      whereSql += ' AND i.sehir LIKE ?';
+      filtreParametreleri.push(`%${sehir}%`);
     }
 
     if (calisma_tipi) {
-      sql += ' AND i.calisma_tipi = ?';
-      parametreler.push(calisma_tipi);
+      whereSql += ' AND i.calisma_tipi = ?';
+      filtreParametreleri.push(calisma_tipi);
     }
 
-    sql += ' ORDER BY i.olusturma_tarihi DESC';
+    // Toplam eşleşen ilan sayısını bul
+    const [sayimSonucu] = await db.query(
+      `
+      SELECT COUNT(*) AS toplam
+      FROM ilanlar i
+      JOIN isverenler isv ON i.isveren_id = isv.id
+      ${whereSql}
+      `,
+      filtreParametreleri
+    );
 
-    const [ilanlar] = await db.query(sql, parametreler);
-    res.status(200).json({ adet: ilanlar.length, ilanlar });
+    const toplam = sayimSonucu[0].toplam;
+    const toplamSayfa = Math.max(Math.ceil(toplam / sayfaLimit), 1);
+
+    // İlgili sayfadaki ilanları getir
+    const [ilanlar] = await db.query(
+      `
+      SELECT i.*, isv.sirket_adi, isv.sehir AS sirket_sehri
+      FROM ilanlar i
+      JOIN isverenler isv ON i.isveren_id = isv.id
+      ${whereSql}
+      ${siralamaSql}
+      LIMIT ? OFFSET ?
+      `,
+      [...filtreParametreleri, sayfaLimit, offset]
+    );
+
+    res.status(200).json({
+      adet: toplam,
+      sayfa: sayfaNo,
+      limit: sayfaLimit,
+      toplam_sayfa: toplamSayfa,
+      ilanlar
+    });
   } catch (hata) {
     res.status(500).json({ hata: 'İlanlar listelenirken hata oluştu.', detay: hata.message });
   }
