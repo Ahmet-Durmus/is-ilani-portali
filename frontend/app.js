@@ -5,7 +5,13 @@ const filtreForm = document.getElementById('filtre-form');
 const aramaInput = document.getElementById('arama-input');
 const sehirInput = document.getElementById('sehir-input');
 const calismaTipiSelect = document.getElementById('calisma-tipi-select');
+const siralamaSelect = document.getElementById('siralama-select');
 const temizleBtn = document.getElementById('temizle-btn');
+const sayfalamaEl = document.getElementById('sayfalama');
+
+const SAYFA_LIMITI = 6;
+let mevcutSayfa = 1;
+let toplamSayfa = 1;
 
 // XSS güvenliği için metinleri temizler
 function metinTemizle(metin) {
@@ -14,8 +20,9 @@ function metinTemizle(metin) {
   return gecici.innerHTML;
 }
 
-// İlanları backend API'den çeker ve kart olarak ekrana basar
-async function ilanlariGetir() {
+// İlanları backend API'den filtre, sıralama ve sayfa bilgisiyle çeker
+async function ilanlariGetir(sayfa = 1) {
+  mevcutSayfa = sayfa;
   mesajAlaniEl.classList.add('gizli');
   ilanSayisiEl.textContent = 'Yükleniyor...';
 
@@ -23,6 +30,9 @@ async function ilanlariGetir() {
   if (aramaInput.value.trim()) parametreler.append('arama', aramaInput.value.trim());
   if (sehirInput.value.trim()) parametreler.append('sehir', sehirInput.value.trim());
   if (calismaTipiSelect.value) parametreler.append('calisma_tipi', calismaTipiSelect.value);
+  if (siralamaSelect.value) parametreler.append('siralama', siralamaSelect.value);
+  parametreler.append('sayfa', mevcutSayfa);
+  parametreler.append('limit', SAYFA_LIMITI);
 
   try {
     const yanit = await fetch(`/api/ilanlar?${parametreler.toString()}`);
@@ -32,11 +42,14 @@ async function ilanlariGetir() {
       throw new Error(veri.hata || 'İlanlar alınamadı.');
     }
 
+    toplamSayfa = veri.toplam_sayfa || 1;
     ilanSayisiEl.textContent = `${veri.adet} ilan bulundu`;
     ilanlariCiz(veri.ilanlar);
+    sayfalamaCiz(veri.sayfa || 1, toplamSayfa, veri.adet);
   } catch (hata) {
     ilanSayisiEl.textContent = '0 ilan';
     ilanListesiEl.innerHTML = '';
+    sayfalamaEl.classList.add('gizli');
     mesajAlaniEl.textContent = hata.message;
     mesajAlaniEl.classList.remove('gizli');
   }
@@ -81,17 +94,52 @@ function ilanlariCiz(ilanlar) {
     .join('');
 }
 
+function sayfalamaCiz(sayfa, toplam, toplamIlan) {
+  if (toplamIlan === 0 || toplam <= 1) {
+    sayfalamaEl.classList.add('gizli');
+    sayfalamaEl.innerHTML = '';
+    return;
+  }
+
+  sayfalamaEl.classList.remove('gizli');
+  sayfalamaEl.innerHTML = `
+    <button type="button" id="onceki-sayfa-btn" class="btn btn-ikincil" ${sayfa <= 1 ? 'disabled' : ''}>
+      &larr; Önceki
+    </button>
+    <span class="sayfa-bilgi">Sayfa ${sayfa} / ${toplam}</span>
+    <button type="button" id="sonraki-sayfa-btn" class="btn btn-ikincil" ${sayfa >= toplam ? 'disabled' : ''}>
+      Sonraki &rarr;
+    </button>
+  `;
+}
+
+// Sayfalama butonlarını tek yerden dinle
+sayfalamaEl.addEventListener('click', (e) => {
+  if (e.target.id === 'onceki-sayfa-btn' && mevcutSayfa > 1) {
+    ilanlariGetir(mevcutSayfa - 1);
+    window.scrollTo({ top: 240, behavior: 'smooth' });
+  } else if (e.target.id === 'sonraki-sayfa-btn' && mevcutSayfa < toplamSayfa) {
+    ilanlariGetir(mevcutSayfa + 1);
+    window.scrollTo({ top: 240, behavior: 'smooth' });
+  }
+});
+
 filtreForm.addEventListener('submit', (e) => {
   e.preventDefault();
-  ilanlariGetir();
+  ilanlariGetir(1);
+});
+
+siralamaSelect.addEventListener('change', () => {
+  ilanlariGetir(1);
 });
 
 temizleBtn.addEventListener('click', () => {
   aramaInput.value = '';
   sehirInput.value = '';
   calismaTipiSelect.value = '';
-  ilanlariGetir();
+  siralamaSelect.value = 'yeni';
+  ilanlariGetir(1);
 });
 
-// Sayfa açıldığında ilanları otomatik yükle
-ilanlariGetir();
+// Sayfa açıldığında 1. sayfayı yükle
+ilanlariGetir(1);

@@ -43,11 +43,20 @@
   <main class="container ana-alan">
     <div class="liste-ust">
       <h2>Aktif İş İlanları</h2>
-      <span id="ilan-sayisi" class="rozet">Yükleniyor...</span>
+      <div class="liste-kontroller">
+        <span id="ilan-sayisi" class="rozet">Yükleniyor...</span>
+        <select id="siralama-select" class="siralama-select" aria-label="Sıralama seçin">
+          <option value="yeni">En Yeni</option>
+          <option value="eski">En Eski</option>
+          <option value="baslik_az">Başlık (A-Z)</option>
+          <option value="baslik_za">Başlık (Z-A)</option>
+        </select>
+      </div>
     </div>
 
     <div id="mesaj-alani" class="mesaj gizli"></div>
     <div id="ilan-listesi" class="ilan-grid"></div>
+    <div id="sayfalama" class="sayfalama gizli"></div>
   </main>
 
   <footer class="footer">
@@ -55,6 +64,7 @@
       <p>&copy; 2026 İş İlanı ve Başvuru Portalı</p>
     </div>
   </footer>
+
   <script src="ortak.js"></script>
   <script src="app.js"></script>
 </body>
