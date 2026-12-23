@@ -8,8 +8,8 @@ require('dotenv').config();
 const db = require('./db');
 const authRoutes = require('./routes/auth');
 const ilanRoutes = require('./routes/ilanlar');
-const profilRoutes = require('./routes/profil');
 const basvuruRoutes = require('./routes/basvurular');
+const profilRoutes = require('./routes/profil');
 const { apiBulunamadi, genelHataYakalayici } = require('./middleware/errorHandler');
 
 const app = express();
@@ -34,6 +34,35 @@ app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/ilanlar', ilanRoutes);
 app.use('/api/basvurular', basvuruRoutes);
 app.use('/api/profil', profilRoutes);
+
+// Portal geneli canlı istatistikler
+app.get('/api/istatistikler', async (req, res) => {
+  try {
+    const [
+      [aktifIlanSatirlar],
+      [isverenSatirlar],
+      [adaySatirlar],
+      [basvuruSatirlar]
+    ] = await Promise.all([
+      db.query('SELECT COUNT(*) AS sayi FROM ilanlar WHERE aktif_mi = TRUE'),
+      db.query('SELECT COUNT(*) AS sayi FROM isverenler'),
+      db.query('SELECT COUNT(*) AS sayi FROM adaylar'),
+      db.query('SELECT COUNT(*) AS sayi FROM basvurular')
+    ]);
+
+    res.status(200).json({
+      aktif_ilan: aktifIlanSatirlar[0].sayi,
+      isveren: isverenSatirlar[0].sayi,
+      aday: adaySatirlar[0].sayi,
+      basvuru: basvuruSatirlar[0].sayi
+    });
+  } catch (hata) {
+    res.status(500).json({
+      hata: 'İstatistikler alınırken hata oluştu.',
+      detay: hata.message
+    });
+  }
+});
 
 // Sunucu ve veritabanı sağlık testi
 app.get('/api/saglik', async (req, res) => {

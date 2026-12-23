@@ -640,3 +640,43 @@ body {
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* Canlı İstatistik Bandı */
+.istatistik-bandi {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 20px 0;
+}
+
+.istatistik-izgara {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.istatistik-kart {
+  text-align: center;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #f8fafc;
+  border: 1px solid #e5e7eb;
+}
+
+.istatistik-sayi {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.istatistik-etiket {
+  font-size: 0.88rem;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+@media (max-width: 720px) {
+  .istatistik-izgara {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -20,6 +20,22 @@ function metinTemizle(metin) {
   return gecici.innerHTML;
 }
 
+// Canlı portal istatistiklerini çeker
+async function istatistikleriGetir() {
+  try {
+    const yanit = await fetch('/api/istatistikler');
+    if (!yanit.ok) return;
+    const veri = await yanit.json();
+
+    document.getElementById('stat-ilan').textContent = veri.aktif_ilan;
+    document.getElementById('stat-isveren').textContent = veri.isveren;
+    document.getElementById('stat-aday').textContent = veri.aday;
+    document.getElementById('stat-basvuru').textContent = veri.basvuru;
+  } catch {
+    // İstatistik yüklenemezse tire (-) olarak kalır
+  }
+}
+
 // İlanları backend API'den filtre, sıralama ve sayfa bilgisiyle çeker
 async function ilanlariGetir(sayfa = 1) {
   mevcutSayfa = sayfa;
@@ -141,5 +157,6 @@ temizleBtn.addEventListener('click', () => {
   ilanlariGetir(1);
 });
 
-// Sayfa açıldığında 1. sayfayı yükle
+// Sayfa açıldığında istatistikleri ve 1. sayfa ilanlarını yükle
+istatistikleriGetir();
 ilanlariGetir(1);
