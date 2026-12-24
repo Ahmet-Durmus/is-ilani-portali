@@ -82,8 +82,15 @@ app.get('/api/saglik', async (req, res) => {
   }
 });
 
-// Tanımsız API adresleri ve genel hata yakalama (her zaman en sonda olmalı)
+// Tanımsız API adresleri için JSON 404
 app.use('/api', apiBulunamadi);
+
+// Tanımsız web sayfaları için özel 404.html sayfası
+app.use((req, res) => {
+  res.status(404).sendFile(path.join(__dirname, '../frontend/404.html'));
+});
+
+// Genel hata yakalama (her zaman en sonda olmalı)
 app.use(genelHataYakalayici);
 
 const PORT = process.env.PORT || 3000;

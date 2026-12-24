@@ -680,3 +680,34 @@ body {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* 404 Hata Sayfası */
+.hata-kutu {
+  max-width: 520px;
+  margin: 56px auto;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 40px 28px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}
+
+.hata-kod {
+  font-size: 4.5rem;
+  font-weight: 800;
+  color: #2563eb;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.hata-kutu h1 {
+  font-size: 1.5rem;
+  color: #111827;
+  margin-bottom: 10px;
+}
+
+.hata-kutu p {
+  color: #6b7280;
+  margin-bottom: 24px;
+}
